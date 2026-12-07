@@ -65,7 +65,8 @@ body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;backgroun
 
 /* Photographic lesson covers: retain full artwork without cropping titles. */
 .lesson-cover.photo-cover{aspect-ratio:4/3;background:#faf6fd;border:1px solid #eee4f1}.lesson-cover.photo-cover img{display:block;width:100%;height:100%;object-fit:contain;border-radius:12px}
-</style></head><body><main class="wrap" id="app"></main><script src="midad-lesson-images.js"></script><script>
+.home-tile .tile-illustration.section-photo{aspect-ratio:4/3;height:auto}.section-photo img{display:block;width:100%;height:100%;object-fit:contain;border-radius:12px}
+</style></head><body><main class="wrap" id="app"></main><script src="midad-lesson-images.js"></script><script src="midad-section-images.js"></script><script>
 'use strict';
 const mc=(q,o,a)=>({q,o,a}), open=(q,a)=>({q,a});
 const model=(title,p,qs)=>({title,p,qs});
@@ -144,6 +145,8 @@ const artShapes={
 const readingArt=['bread','ideas','ants','scales','tech','storm','dolphin','city','scroll'];
 const lessonImageKeys={reading:['bread','ideas','ants','rights','tech','storm','dolphin','beirut','umar'],literature:['oman','oman','oman','dawn','dawn','dawn','qarun','qarun']};
 function illustration(s,i,cls){
+ const sectionSrc=window.MIDAD_SECTION_IMAGES?.[s.id];
+ if(sectionSrc&&(cls==='lesson-cover'||cls==='tile-illustration')){const cover=el('span',cls+' section-photo'+(cls==='lesson-cover'?' photo-cover':''));const img=el('img');img.src=sectionSrc;img.alt='';img.loading='lazy';img.decoding='async';cover.append(img);return cover}
  const imageKey=i===null?null:lessonImageKeys[s.id]?.[i];
  const src=imageKey&&window.MIDAD_LESSON_IMAGES?.[imageKey];
  if(src&&cls==='lesson-cover'){
