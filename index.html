@@ -19,6 +19,8 @@
 @media(prefers-reduced-motion:reduce){.lesson-card{transition:none}.lesson-card:hover{transform:none}}
 /* Accessibility and small screens */
 .qhead>span:first-child{min-width:0;overflow-wrap:anywhere}.feedback strong,.question>strong,.question>p{white-space:pre-line;overflow-wrap:anywhere}.source-link{display:block;margin-top:8px;color:#086d78;text-decoration:underline}.option,.mark label{min-height:44px}.back,.secondary{min-height:44px}.qhead{align-items:flex-start}.brand-logo{max-width:100%}@media(max-width:480px){textarea{font-size:16px}.points{padding:3px 6px}.actions button{flex:1 1 auto}.panel{overflow-wrap:anywhere}}@media(prefers-reduced-motion:reduce){.tile,.progress div{transition:none}.tile:hover{transform:none}}
+
+.author-credit{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin-top:17px;padding:10px 24px;border:1px solid #e5d4ec;border-radius:16px;background:#fff;max-width:100%}.author-label{font-size:12px;color:#087e87;font-weight:bold}.author-name{font-size:clamp(15px,3.5vw,19px);color:#771b85;line-height:1.7}.footer-author{font-weight:bold;color:#771b85;margin-bottom:5px}
 </style></head><body><main class="wrap" id="app"></main><script>
 'use strict';
 const mc=(q,o,a)=>({q,o,a}), open=(q,a)=>({q,a});
@@ -71,8 +73,8 @@ const logoSrc="data:image/webp;base64,UklGRh4QAABXRUJQVlA4IBIQAAAQTQCdASrwAPAAPt
 function logo(cls){const img=el('img',cls);img.src=logoSrc;img.alt='مِداد – لغتي الجميلة';img.width=240;img.height=240;return img}
 const favicon=el('link');favicon.rel='icon';favicon.type='image/webp';favicon.href=logoSrc;document.head.append(favicon);
 function bar(back,label){const b=el('div','topbar');b.append(logo('mini-logo'),button(label||'العودة','back',back));app.append(b)}
-function foot(){app.append(el('footer','','مِداد • تدريبات ذاتية للصف السابع • لا تُحفظ الإجابات أو النتائج'))}
-function home(){current=null;clear();const brand=el('header','brand');brand.append(logo('brand-logo'),el('p','','اللغة العربية | الصف السابع | الفصل الدراسي الأول'));app.append(brand);let grid=el('div','grid');sections.forEach(s=>{let b=button('',`tile ${s.id}`,()=>section(s));b.append(el('span','symbol',s.icon),el('strong','',s.name),el('small','',s.sub));grid.append(b)});app.append(grid);}
+function foot(){const footer=el('footer');footer.append(el('div','footer-author','إعداد المنصة: أ. خليل بن حميد بن سعيد الكلباني'),el('div','','مِداد • تدريبات ذاتية للصف السابع • لا تُحفظ الإجابات أو النتائج'));app.append(footer)}
+function home(){current=null;clear();const brand=el('header','brand');brand.append(logo('brand-logo'),el('p','','اللغة العربية | الصف السابع | الفصل الدراسي الأول'));const credit=el('div','author-credit');credit.append(el('span','author-label','إعداد المنصة'),el('strong','author-name','أ. خليل بن حميد بن سعيد الكلباني'));brand.append(credit);app.append(brand);let grid=el('div','grid');sections.forEach(s=>{let b=button('',`tile ${s.id}`,()=>section(s));b.append(el('span','symbol',s.icon),el('strong','',s.name),el('small','',s.sub));grid.append(b)});app.append(grid);}
 function section(s){
   current=null;clear();bar(home,'الرئيسية');
   const head=el('div',`section-head ${s.id}`);
