@@ -78,6 +78,30 @@ body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;backgroun
 @media(max-width:350px){.study-reading-grid{grid-template-columns:1fr}.study-lit-card{grid-template-columns:1fr}.study-hero{grid-template-columns:1fr}.study-hero-art{display:none}}
 @media(prefers-reduced-motion:reduce){.study-reading-card{transition:none}.study-reading-card:hover{transform:none}}
 
+
+/* Matched section covers on home and study banners. Reuse verified local art. */
+.home-tile .tile-illustration.section-composite,.study-hero-art.section-composite{display:flex;position:relative;flex-direction:column;isolation:isolate;width:100%;height:auto;aspect-ratio:4/3;overflow:hidden;border:1px solid #e6d7e8;border-radius:12px;background:linear-gradient(135deg,#fff 30%,#f8f0fa);container-type:inline-size;padding:5% 5% 0;gap:4%;direction:rtl}
+.section-composite:before{content:"";position:absolute;z-index:-1;inset-inline-start:-18%;top:-27%;width:60%;height:56%;background:#771b85;border-radius:0 0 65% 65%;transform:rotate(-34deg);border-bottom:4px solid #e5b13d;opacity:.08;pointer-events:none}
+.composite-head{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:4%;width:100%;min-height:0}
+.composite-logo{display:block;object-fit:contain;width:25%;height:auto;aspect-ratio:1;background:#fff;border-radius:7px;flex-shrink:0}
+.composite-words{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;min-width:0}
+.composite-title{display:block;text-align:center;font-weight:900;line-height:1.35;font-size:clamp(12px,8.3cqi,27px);color:#671875;white-space:nowrap}
+.composite-grade{display:block;text-align:center;width:100%;background:#771b85;color:#fff;border-radius:99px;padding:2px 3px;font-size:clamp(6px,3.25cqi,11px);font-weight:bold;line-height:1.6;white-space:nowrap}
+.composite-caption{display:block;align-self:center;line-height:1.55;font-size:clamp(7px,4.4cqi,15px);color:#076d73;font-weight:bold;border-radius:99px;border:1px solid #b0d8d5;background:#e9f7f5;padding:1px 8px;white-space:nowrap}
+.composite-gallery{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;width:100%;flex:1;min-height:0;border-radius:9px 9px 0 0;overflow:hidden;border:1px solid #e5d3b0;border-bottom:0}
+.composite-scene{display:block;position:relative;overflow:hidden;min-width:0;background:#e8eff6}
+.composite-scene img{position:absolute;max-width:none;width:210%;height:auto;left:0;top:0;display:block;object-fit:initial;border-radius:0}
+.composite-scene.scene-bread img{width:145%;left:-20%;top:-2%}
+.composite-scene.scene-tech img{width:200%;left:-12%;top:-5%}
+.composite-scene.scene-dolphin img{width:185%;left:-17%;top:-4%}
+.composite-scene.scene-oman img{width:235%;left:-2%;top:-5%}
+.composite-scene.scene-dawn img{width:235%;left:-3%;top:-6%}
+.composite-scene.scene-qarun img{width:210%;left:0;top:-23%}
+.composite-ribbon{position:absolute;inset:auto 0 0;height:7%;border-top:2px solid #e5b13d;background:linear-gradient(110deg,#771b85 0 58%,#08a89d 59% 100%);border-radius:45% 0 0 0;pointer-events:none}
+.study-hero-art.section-composite{max-width:340px;justify-self:center}
+.home-tile-visual .home-count{z-index:2}
+@media(max-width:350px){.study-hero-art.section-composite{display:none}}
+
 </style></head><body><main class="wrap" id="app"></main><script src="midad-lesson-images.js"></script><script src="midad-section-images.js"></script><script>
 'use strict';
 const mc=(q,o,a)=>({q,o,a}), open=(q,a)=>({q,a});
@@ -156,7 +180,18 @@ const artShapes={
 };
 const readingArt=['bread','ideas','ants','scales','tech','storm','dolphin','city','scroll'];
 const lessonImageKeys={reading:['bread','ideas','ants','rights','tech','storm','dolphin','beirut','umar'],literature:['oman','oman','oman','dawn','dawn','dawn','qarun','qarun']};
+function sectionComposite(s,cls){
+ const images=window.MIDAD_LESSON_IMAGES;
+ const keys=s.id==='reading'?['bread','tech','dolphin']:['oman','dawn','qarun'];
+ if(!images||!keys.every(k=>images[k]))return null;
+ const cover=el('span',cls+' section-composite');cover.setAttribute('aria-hidden','true');
+ const head=el('span','composite-head');const brand=logo('composite-logo');
+ const words=el('span','composite-words');words.append(el('span','composite-title',s.name),el('span','composite-grade','الصف السابع | الفصل الدراسي الأول'));
+ head.append(words,brand);cover.append(head,el('span','composite-caption','مراجعات ونماذج تفاعلية'));
+ const gallery=el('span','composite-gallery');for(const key of keys){const scene=el('span','composite-scene scene-'+key);const img=el('img');img.src=images[key];img.alt='';img.loading='lazy';img.decoding='async';scene.append(img);gallery.append(scene)}cover.append(gallery,el('span','composite-ribbon'));return cover;
+}
 function illustration(s,i,cls){
+ if(i===null&&(s.id==='reading'||s.id==='literature')&&(cls==='tile-illustration'||cls==='study-hero-art')){const cover=sectionComposite(s,cls);if(cover)return cover}
  const sectionSrc=window.MIDAD_SECTION_IMAGES?.[s.id];
  if(sectionSrc&&(cls==='lesson-cover'||cls==='tile-illustration')){const cover=el('span',cls+' section-photo'+(cls==='lesson-cover'?' photo-cover':''));const img=el('img');img.src=sectionSrc;img.alt='';img.loading='lazy';img.decoding='async';cover.append(img);return cover}
  const imageKey=i===null?null:lessonImageKeys[s.id]?.[i];
