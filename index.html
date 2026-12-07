@@ -66,6 +66,18 @@ body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;backgroun
 /* Photographic lesson covers: retain full artwork without cropping titles. */
 .lesson-cover.photo-cover{aspect-ratio:4/3;background:#faf6fd;border:1px solid #eee4f1}.lesson-cover.photo-cover img{display:block;width:100%;height:100%;object-fit:contain;border-radius:12px}
 .home-tile .tile-illustration.section-photo{aspect-ratio:4/3;height:auto}.section-photo img{display:block;width:100%;height:100%;object-fit:contain;border-radius:12px}
+
+/* Reading and literature dashboards — responsive, no persisted progress */
+.study-dashboard{--study-accent:var(--fg);--study-pale:var(--bg);--study-edge:var(--edge);color:var(--ink)}.study-dashboard.literature{--study-accent:#701b70;--study-pale:#fff4e0;--study-edge:#e7d1a5}
+.study-top{display:flex;align-items:center;gap:15px;margin-bottom:18px;padding:9px 13px;background:#fff;border:1px solid #e8deee;border-radius:18px;box-shadow:0 4px 16px #39224f09}.study-top .mini-logo{width:67px;height:67px}.study-nav{display:flex;flex-wrap:wrap;gap:7px;flex:1;justify-content:flex-start}.study-tab{border:1px solid var(--edge,#e2d6ec);background:var(--bg,#f9f5fc);color:var(--fg,#563269);border-radius:12px;min-height:43px;font-weight:bold;font-size:13px;padding:7px 12px}.study-tab.active{background:var(--fg);color:#fff;box-shadow:0 3px 9px #39224f19}.study-tab:hover{filter:brightness(.96)}
+.study-hero{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:center;overflow:hidden;position:relative;isolation:isolate;border:1px solid var(--study-edge);border-radius:24px;background:linear-gradient(125deg,#fff,var(--study-pale));padding:clamp(18px,4vw,33px);box-shadow:0 8px 22px #39224f0c}.study-hero:after{content:"";width:250px;height:250px;position:absolute;z-index:-1;inset-inline-end:-110px;top:-110px;border:1px solid var(--study-edge);border-radius:48px;transform:rotate(40deg);box-shadow:0 0 0 20px #ffffff55,0 0 0 40px #ffffff44}.study-kicker{color:var(--study-accent);font-weight:bold;font-size:13px}.study-hero h1{font-size:clamp(28px,4.6vw,44px);color:var(--study-accent);margin:4px 0;line-height:1.45}.study-hero p{font-size:clamp(14px,2vw,18px);margin:4px 0 12px;line-height:1.85}.study-grade{display:inline-block;border-radius:30px;padding:4px 12px;border:1px solid var(--study-edge);background:#fff;color:var(--study-accent);font-size:12px;font-weight:bold}.study-hero-art{display:block;min-width:0}.study-hero-art svg{display:block;width:100%;height:auto;border-radius:20px}
+.study-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--study-edge);border:1px solid var(--study-edge);border-radius:16px;overflow:hidden;margin:13px 0 23px}.study-stat{background:#fff;padding:9px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1px}.study-stat strong{font-size:27px;color:var(--study-accent);line-height:1.4}.study-stat span{font-size:12px;color:#55506a}.study-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 10px;margin-bottom:12px}.study-heading h2{color:var(--study-accent);font-size:clamp(19px,3vw,25px);margin:0}.study-heading>span{font-size:12px;color:#62596f}
+.study-reading-grid,.study-literature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.study-reading-card,.study-lit-card{min-width:0;background:#fff;border:1px solid var(--study-edge);border-radius:18px;box-shadow:0 5px 16px #39224f0c;overflow:hidden}.study-reading-card{display:flex;flex-direction:column;gap:10px;padding:10px;text-align:right;color:var(--ink);transition:transform .18s,box-shadow .18s}.study-reading-card:hover{transform:translateY(-3px);box-shadow:0 9px 20px #39224f1a}.study-reading-card .lesson-cover,.study-lit-card .lesson-cover{width:100%;aspect-ratio:4/3;height:auto}.study-card-copy{display:flex;flex-direction:column;gap:6px;width:100%;flex:1}.study-number{align-self:flex-start;min-width:28px;text-align:center;padding:0 7px;border-radius:8px;background:var(--study-accent);color:#fff;font-size:12px;font-weight:bold}.study-card-title{font-size:clamp(16px,2vw,20px);color:var(--study-accent);line-height:1.6}.study-card-meta{font-size:12px;font-weight:bold;color:#61536d}.study-action,.study-test{display:block;text-align:center;border-radius:11px;padding:8px 10px;background:#f2e6f8;color:#6e227d;font-size:13px;font-weight:bold;min-height:44px}.study-action{margin-top:auto}.study-lit-card{padding:10px;display:flex;flex-direction:column}.study-lit-copy{display:flex;flex-direction:column;flex:1;gap:6px;padding:4px 5px}.study-lit-copy h3{font-size:clamp(18px,2.6vw,24px);color:var(--study-accent);margin:5px 0 0}.study-lit-copy p{font-size:13px;color:#534958;margin:0 0 3px}.study-tests{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}.study-test{flex:1 1 85px;border:1px solid #e0c9eb;white-space:nowrap}.study-test:hover{background:#771b85;color:#fff}.study-wave{height:7px;margin-top:25px;border-radius:99px;background:linear-gradient(90deg,#771b85,#d9a73b,#08a89d)}
+@media(max-width:850px){.study-reading-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.study-literature-grid{grid-template-columns:1fr}.study-lit-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px;align-items:center}.study-lit-copy{height:100%}}
+@media(max-width:580px){.study-top{align-items:flex-start;padding:8px;gap:8px}.study-top .mini-logo{width:48px;height:48px}.study-nav{gap:5px}.study-tab{font-size:11px;min-height:36px;padding:5px 7px}.study-hero{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);padding:14px;gap:9px;border-radius:18px}.study-hero h1{font-size:24px}.study-hero p{font-size:13px}.study-kicker,.study-grade{font-size:10px}.study-hero-art svg{border-radius:12px}.study-stat strong{font-size:22px}.study-stat span{font-size:10px}.study-reading-grid{gap:9px}.study-reading-card,.study-lit-card{padding:8px;border-radius:14px}.study-card-title{font-size:15px}.study-card-meta{font-size:11px}.study-action,.study-test{font-size:12px;padding:6px}.study-lit-card{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px}.study-lit-copy p{font-size:12px}.study-lit-copy h3{font-size:18px}}
+@media(max-width:350px){.study-reading-grid{grid-template-columns:1fr}.study-lit-card{grid-template-columns:1fr}.study-hero{grid-template-columns:1fr}.study-hero-art{display:none}}
+@media(prefers-reduced-motion:reduce){.study-reading-card{transition:none}.study-reading-card:hover{transform:none}}
+
 </style></head><body><main class="wrap" id="app"></main><script src="midad-lesson-images.js"></script><script src="midad-section-images.js"></script><script>
 'use strict';
 const mc=(q,o,a)=>({q,o,a}), open=(q,a)=>({q,a});
@@ -185,8 +197,41 @@ function home(){current=null;clear();
  });
  app.append(grid);
 }
+function studyDashboard(s){
+ const reading=s.id==='reading';
+ const page=el('div','study-dashboard '+s.id);
+ const top=el('div','study-top');top.append(logo('mini-logo'));
+ const nav=el('nav','study-nav');nav.setAttribute('aria-label','أقسام منصة مِداد');
+ nav.append(button('الرئيسية','study-tab',home));
+ for(const id of ['reading','literature','grammar','spelling']){
+   const target=sections.find(x=>x.id===id);
+   const tab=button(target.name,'study-tab '+id+(id===s.id?' active':''),()=>section(target));
+   if(id===s.id)tab.setAttribute('aria-current','page');
+   nav.append(tab);
+ }
+ top.append(nav);page.append(top);
+ const hero=el('header','study-hero'),copy=el('div','study-hero-copy');
+ copy.append(el('span','study-kicker','مِداد • لغتي الجميلة'),el('h1','',s.name),el('p','',reading?'نصوص قرائية متنوعة تنمّي مهارات الفهم والتحليل والاستنتاج.':'نصوص مختارة تنمّي الذائقة الأدبية وتعزّز مهارات التحليل والتذوّق.'),el('span','study-grade','الصف السابع | الفصل الدراسي الأول'));
+ const art=illustration(s,null,'study-hero-art');hero.append(copy,art);page.append(hero);
+ const stats=el('div','study-stats');
+ const stat=(value,label)=>{const box=el('div','study-stat');box.append(el('strong','',ar(value)),el('span','',label));return box};
+ stats.append(stat(reading?s.models.length:3,'الدروس'),stat(s.models.length,'النماذج الاختبارية'),stat(totalFor(s),'درجة لكل نموذج'));page.append(stats);
+ const title=el('div','study-heading');title.append(el('h2','',reading?'دروس القراءة والاختبارات':'دروس النصوص الأدبية'),el('span','','اختر النموذج وابدأ المراجعة'));page.append(title);
+ const grid=el('div',reading?'study-reading-grid':'study-literature-grid');
+ if(reading){s.models.forEach((m,i)=>{
+   const card=button('','study-reading-card',()=>start(s,i));
+   const image=illustration(s,i,'lesson-cover');
+   const content=el('span','study-card-copy');const number=el('span','study-number',ar(i+1));
+   content.append(number,el('strong','study-card-title',m.title),el('span','study-card-meta',scoreLabel(totalFor(s,m))),el('span','study-action','ابدأ الاختبار ←'));
+   card.append(image,content);grid.append(card);
+ })}else{
+ const groups=[{title:'وتجلّت لي عُمان',desc:'حبّ الوطن والحنين إلى جماله ومآثره.',indices:[0,1,2]},{title:'نسيم الصبح',desc:'جمال الطبيعة وأثرها في نفس الشاعر.',indices:[3,4,5]},{title:'قصة قارون',desc:'العِبر والقيم المستفادة من النص القرآني.',indices:[6,7]}];
+ for(const g of groups){const card=el('article','study-lit-card');card.append(illustration(s,g.indices[0],'lesson-cover'));const content=el('div','study-lit-copy');content.append(el('h3','',g.title),el('p','',g.desc),el('span','study-card-meta',ar(g.indices.length)+' نماذج • '+scoreLabel(totalFor(s))+' لكل نموذج'));const tests=el('div','study-tests');g.indices.forEach((i,k)=>{const btn=button('النموذج '+['الأول','الثاني','الثالث'][k],'study-test',()=>start(s,i));btn.setAttribute('aria-label',s.models[i].title);tests.append(btn)});content.append(tests);card.append(content);grid.append(card)}
+ }
+ page.append(grid,el('div','study-wave'));app.append(page);foot()
+}
 function section(s){
-  current=null;clear();bar(home,'الرئيسية');
+  current=null;clear();if(s.id==='reading'||s.id==='literature'){studyDashboard(s);return}bar(home,'الرئيسية');
   const head=el('div',`section-head ${s.id}`);
   head.append(el('h2','',s.icon+' '+s.name),el('p','','اختر بطاقة الدرس أو النموذج الاختباري • '+ar(s.models.length)+' نماذج'));
   app.append(head);
