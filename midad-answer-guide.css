@@ -1,0 +1,31 @@
+.mg-banner,.mg-hero,.mg-item,.mg-choice{background:#fff;border:1px solid #e9d9ee;border-radius:1rem}
+.mg-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin:1rem 0;padding:1rem 1.25rem;background:linear-gradient(120deg,#f5ebfa,#fff9e9);border-inline-start:5px solid #771b85}
+.mg-banner h2,.mg-hero h1,.mg-item h2{margin:0;color:#4b215e}
+.mg-banner p,.mg-hero p{margin:.35rem 0;color:#473752}
+.mg-action{display:inline-block;padding:.55rem 1rem;border-radius:.75rem;background:#6d197f;color:#fff;text-align:center;text-decoration:none;font-weight:700;border:1px solid #6d197f}
+.mg-action:hover{background:#50115f;color:#fff}
+.mg-download{margin-top:.6rem}
+.mg-nav{justify-content:flex-start;flex-wrap:wrap;gap:.5rem}
+.mg-nav a{text-decoration:none;display:inline-flex;align-items:center;min-height:42px}
+.mg-wrap{margin-inline:auto;max-width:58rem;display:grid;gap:.85rem}
+.mg-hero,.mg-item{padding:clamp(.85rem,3vw,1.45rem);min-width:0}
+.mg-hero{border-block-start:5px solid #771b85;background:linear-gradient(120deg,#fbf2ff,#fffdf6)}
+.mg-hero h1{font-size:clamp(1.35rem,3.5vw,2.1rem)}
+.mg-kicker,.mg-source{color:#146266;font-weight:700}
+.mg-hero .mg-tip{color:#432750;margin-top:.55rem}
+.mg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.75rem}
+.mg-choice{display:block;padding:1rem;border-inline-start:5px solid #7b318a;color:#3d2149;text-decoration:none;font-weight:700;background:#fff}
+.mg-choice:hover{box-shadow:0 4px 14px #48185f1a}
+.mg-choice small{display:block;margin-top:.28rem;color:#4d4654;font-weight:500}
+.mg-choice.reading{border-inline-start-color:#397ca9}
+.mg-choice.literature{border-inline-start-color:#a86e12}
+.mg-choice.grammar{border-inline-start-color:#3b8155}
+.mg-item-head{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;justify-content:space-between}
+.mg-item h2{font-size:1.05rem}
+.mg-points{border-radius:2rem;padding:.13rem .65rem;background:#f3e7fb;color:#4b215e;font-size:.87rem}
+.mg-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75}
+.mg-key{padding:.65rem .8rem;background:#eef8f4;border-inline-start:4px solid #238487;border-radius:.45rem;color:#23342d}
+.mg-key strong{display:block;color:#146266;margin-bottom:.2rem}
+.mg-source{display:inline-block;margin-top:.45rem}
+.mg-nav a:focus-visible,.mg-action:focus-visible,.mg-choice:focus-visible,.mg-source:focus-visible{outline:3px solid #17696b;outline-offset:3px}
+@media(max-width:480px){.mg-banner .mg-action{width:100%}}

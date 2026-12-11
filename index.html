@@ -115,7 +115,7 @@ body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;backgroun
 @media(max-width:480px){.midad-visitors{padding:12px;gap:8px;flex-wrap:wrap}.midad-visitors-icon{width:39px;height:39px;flex-basis:39px}.midad-visitors-icon svg{width:23px;height:23px}.midad-visitors-copy{flex:1 1 145px}.midad-visitors-total{flex:1 1 100%;justify-content:center;min-height:34px}.midad-visitors-badge{height:34px}.midad-visitors-copy p{font-size:11px}}
 @media print{.midad-visitors{display:none}}
 
-</style></head><body><main class="wrap" id="app"></main><script src="midad-lesson-images.js"></script><script src="midad-section-images.js"></script><script>
+</style><link rel="stylesheet" href="midad-answer-guide.css"></head><body><main class="wrap" id="app"></main><script src="midad-lesson-images.js"></script><script src="midad-section-images.js"></script><script src="midad-answer-guide.js"></script><script>
 'use strict';
 const mc=(q,o,a)=>({q,o,a}), open=(q,a)=>({q,a});
 const model=(title,p,qs)=>({title,p,qs});
@@ -243,7 +243,7 @@ function home(){current=null;clear();
    const action=el('span','tile-action');action.append(el('span','','ابدأ المراجعة'),el('span','home-arrow','←'));
    b.append(visual,copy,meta,action);grid.append(b);
  });
- app.append(grid);bookCard();visitorCounter();launchTools();
+ app.append(grid);if(typeof homeAnswerGuide==='function')homeAnswerGuide();bookCard();visitorCounter();launchTools();
 }
 
 // Shared visit total served by Hits; no student identifiers or browser storage.
@@ -359,5 +359,5 @@ function results(){clear();let {s,m,i}=current;bar(()=>section(s),'النماذ�
 if(pending){const interim=el('div','pending-result');interim.append(el('div','result',objectiveMax?ar(objective)+' / '+ar(objectiveMax):'بانتظار التقييم الذاتي'),el('p','hint',objectiveMax?'درجة الأسئلة الموضوعية فقط':'لا توجد أسئلة موضوعية في هذا النموذج'),el('p','','قيّم إجاباتك الكتابية لإظهار الدرجة النهائية من '+ar(maxScore)+'؛ المتبقي '+ar(pending)+' بنود.'));summary.append(interim)}
 else{const ring=el('div','result-ring');ring.style.setProperty('--pct',pct+'%');ring.style.setProperty('--ring',ratio>=.9?'#159b81':ratio>=.7?'#771b85':'#b28024');ring.setAttribute('aria-label','النتيجة '+ar(earned)+' من '+ar(maxScore));const inner=el('div','result-ring-inner');inner.append(el('div','result',ar(earned)+' / '+ar(maxScore)),el('span','percent-label',ar(pct)+'٪'));ring.append(inner);const level=ratio>=.9?'ممتاز':ratio>=.8?'جيد جدًا':ratio>=.7?'جيد':ratio>=.5?'مقبول':'واصل التدريب';const stars=el('div','result-stars');stars.setAttribute('aria-hidden','true');const n=Math.floor(ratio*5);for(let k=0;k<5;k++)stars.append(el('span',k<n?'':'empty-star',k<n?'★':'☆'));summary.append(ring,stars,el('div','result-level',level),el('p','result-message',earned===maxScore?'أحسنت! حققت الدرجة الكاملة في هذا النموذج.':ratio>=.9?'أداء رائع، واصل تألّقك في لغتك العربية.':'كل محاولة جديدة تقرّبك من الإتقان.'),el('p','hint','الدرجة النهائية تشمل التقييم الذاتي للأسئلة المقالية.'));if(ratio>=.9){summary.append(award(s),button('طباعة بطاقة الإنجاز','secondary print-achievement',()=>printAchievement(s,m,earned,maxScore)))}}
 summary.append(el('p','hint',m.title));app.append(summary);let panel=el('section','panel');m.qs.forEach((q,j)=>{let box=el('div','question');box.append(el('strong','',(q.label||ar(j+1))+'. '+q.q));let a=answers[j];let max=(m.w||weights[s.id])[j];box.append(el('p','', 'إجابتك: '+(q.o?(a===''?'لم تجب':q.o[a]):(a.trim()||'لم تجب'))));let f=el('div','feedback');if(q.o){const valid=q.accepted||[q.a];const ok=valid.includes(a);f.append(el('strong',ok?'correct':'wrong',ok?'✓ صحيحة • '+ar(max)+'/'+ar(max):'الإجابة الصحيحة: '+valid.map(k=>q.o[k]).join(' أو ')+' • ٠/'+ar(max)))}else{f.append(el('strong','','إجابة نموذجية: '+q.a));if(q.source){let link=el('a','source-link','مراجعة النص في الكتاب المدرسي');link.href=q.source;link.target='_blank';link.rel='noopener noreferrer';f.append(link)}let mr=el('div','mark');if(a.trim()){Array.from({length:max+1},(_,v)=>v).forEach(v=>{let l=el('label');let r=el('input');r.type='radio';r.name='mark'+j;r.checked=marks[j]===v;r.addEventListener('change',()=>{marks[j]=v;let scroll=window.scrollY;results();window.scrollTo(0,scroll)});l.append(r,el('span','',ar(v)+' / '+ar(max)));mr.append(l)});f.append(el('p','hint','اختر درجة إجابتك بحسب اكتمالها:'),mr)}else f.append(el('p','hint','لم تجب: ٠/'+ar(max)))}box.append(f);panel.append(box)});let a=el('div','actions');a.append(button('إعادة الاختبار','primary',()=>start(s,i)),button('اختيار نموذج آخر','secondary',()=>section(s)),button('الرئيسية','secondary',home));panel.append(a);app.append(panel);foot()}
-home();
+if(typeof showMidadGuide!=='function'||!showMidadGuide())home();
 </script></body></html>
