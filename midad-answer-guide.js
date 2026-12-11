@@ -85,7 +85,7 @@ function showMidadGuide() {
       wrap.append(item);
     });
   } else {
-    const list = el('div', 'mg-grid');
+    const list = el('div', s ? 'mg-grid' : 'mg-grid mg-branch-grid');
     if (s) s.models.forEach((model, i) => {
       list.append(guideChoice(s, model.title, scoreLabel(totalFor(s, model)) + ' • عرض الإجابات ←',
         '?guide=' + s.id + '&model=' + (i + 1), i));

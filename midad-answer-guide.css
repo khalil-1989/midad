@@ -41,3 +41,19 @@
  .mg-hero-with-art{grid-template-columns:minmax(0,1fr)}
  .mg-hero-with-art .mg-hero-art{max-width:240px}
 }
+
+/* The home page scopes its composite covers to .home-tile.
+   The guide's branch covers need their own containing and clipping box. */
+.mg-branch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mg-branch-grid .mg-choice{height:100%}
+.mg-branch-grid .mg-choice-art{
+  position:relative;isolation:isolate;overflow:hidden;direction:rtl;
+  width:100%;height:auto;aspect-ratio:4/3;border-radius:12px;
+  border:1px solid #e6d7e8;background:#faf6fd;
+}
+.mg-branch-grid .mg-choice-art.section-composite{
+  display:flex;flex-direction:column;container-type:inline-size;
+  padding:5% 5% 0;gap:4%;background:linear-gradient(135deg,#fff 30%,#f8f0fa);
+}
+.mg-branch-grid .mg-choice-art.section-photo img{width:100%;height:100%;object-fit:contain}
+@media(max-width:560px){.mg-branch-grid{grid-template-columns:minmax(0,1fr)}}
