@@ -19,6 +19,16 @@ function homeAnswerGuide() {
   card.append(copy, guideLink('استعرض الإجابات النموذجية', '?guide=all', 'mg-action'));
   app.append(card);
 }
+function guideChoice(s, label, detail, href, modelIndex = null) {
+  const link = guideLink('', href, 'mg-choice ' + s.id);
+  const art = illustration(s, modelIndex, modelIndex === null ? 'tile-illustration' : 'lesson-cover');
+  art.classList.add('mg-choice-art');
+  art.setAttribute('aria-hidden', 'true');
+  const copy = el('span', 'mg-choice-copy');
+  copy.append(el('strong', '', label), el('small', '', detail));
+  link.append(art, copy);
+  return link;
+}
 function showMidadGuide() {
   const params = new URLSearchParams(location.search);
   if (!params.has('guide')) return false;
@@ -32,22 +42,30 @@ function showMidadGuide() {
   if (m) nav.append(guideLink('نماذج الفرع', '?guide=' + s.id, 'back'));
   app.append(nav);
   const wrap = el('div', 'mg-wrap');
-  const hero = el('header', 'mg-hero');
-  hero.append(el('div', 'mg-kicker', 'مِداد • اللغة العربية • الصف السابع'),
+  const hero = el('header', 'mg-hero' + (m ? ' mg-hero-with-art' : ''));
+  const heroCopy = el('div', 'mg-hero-copy');
+  heroCopy.append(el('div', 'mg-kicker', 'مِداد • اللغة العربية • الصف السابع'),
     el('h1', '', m ? m.title : s ? s.name : 'دليل إجابات مِداد'));
   if (m) {
-    hero.append(el('p', '', s.name + ' • ' + scoreLabel(totalFor(s, m))));
+    heroCopy.append(el('p', '', s.name + ' • ' + scoreLabel(totalFor(s, m))));
   } else if (s) {
-    hero.append(el('p', '', 'اختر النموذج الذي حللته للاطّلاع على إجاباته.'));
+    heroCopy.append(el('p', '', 'اختر النموذج الذي حللته للاطّلاع على إجاباته.'));
   } else {
     const count = sections.reduce((n, entry) => n + entry.models.length, 0);
     const items = sections.reduce((n, entry) => n + entry.models.reduce((k, model) => k + model.qs.length, 0), 0);
-    hero.append(el('p', '', ar(count) + ' نموذجًا • ' + ar(items) + ' بنود اختبارية'));
+    heroCopy.append(el('p', '', ar(count) + ' نموذجًا • ' + ar(items) + ' بنود اختبارية'));
   }
-  hero.append(el('p', 'mg-tip', m
+  heroCopy.append(el('p', 'mg-tip', m
     ? 'قارن إجابتك بالإجابة النموذجية. في السؤال المفتوح، قد تُقبل صياغة أخرى تؤدّي المعنى نفسه.'
     : 'حُلَّ النموذج أولًا، ثم استخدم الدليل لمراجعة إجاباتك.'),
     guideDownload());
+  hero.append(heroCopy);
+  if (m) {
+    const cover = illustration(s, Number(raw) - 1, 'lesson-cover');
+    cover.classList.add('mg-hero-art');
+    cover.setAttribute('aria-hidden', 'true');
+    hero.append(cover);
+  }
   wrap.append(hero);
 
   if (m) {
@@ -69,14 +87,12 @@ function showMidadGuide() {
   } else {
     const list = el('div', 'mg-grid');
     if (s) s.models.forEach((model, i) => {
-      const link = guideLink(model.title, '?guide=' + s.id + '&model=' + (i + 1), 'mg-choice ' + s.id);
-      link.append(el('small', '', scoreLabel(totalFor(s, model)) + ' • عرض الإجابات ←'));
-      list.append(link);
+      list.append(guideChoice(s, model.title, scoreLabel(totalFor(s, model)) + ' • عرض الإجابات ←',
+        '?guide=' + s.id + '&model=' + (i + 1), i));
     });
     else sections.forEach(entry => {
-      const link = guideLink(entry.name, '?guide=' + entry.id, 'mg-choice ' + entry.id);
-      link.append(el('small', '', ar(entry.models.length) + ' نماذج • عرض النماذج ←'));
-      list.append(link);
+      list.append(guideChoice(entry, entry.name, ar(entry.models.length) + ' نماذج • عرض النماذج ←',
+        '?guide=' + entry.id));
     });
     wrap.append(list);
   }

@@ -29,3 +29,15 @@
 .mg-source{display:inline-block;margin-top:.45rem}
 .mg-nav a:focus-visible,.mg-action:focus-visible,.mg-choice:focus-visible,.mg-source:focus-visible{outline:3px solid #17696b;outline-offset:3px}
 @media(max-width:480px){.mg-banner .mg-action{width:100%}}
+
+/* Reuse exactly the lesson and section artwork already shown in the quizzes. */
+.mg-choice{display:flex;flex-direction:column;gap:.75rem;min-width:0;padding:.72rem}
+.mg-choice .mg-choice-art{display:block;width:100%;max-width:340px;align-self:center}
+.mg-choice .mg-choice-art.section-composite{display:flex}
+.mg-choice .mg-choice-copy{padding:.16rem .35rem .35rem}
+.mg-hero-with-art{display:grid;gap:.9rem;align-items:center;grid-template-columns:minmax(0,1fr) minmax(150px,29%)}
+.mg-hero-with-art .mg-hero-art{display:block;width:100%;max-width:270px;justify-self:center}
+@media(max-width:530px){
+ .mg-hero-with-art{grid-template-columns:minmax(0,1fr)}
+ .mg-hero-with-art .mg-hero-art{max-width:240px}
+}
