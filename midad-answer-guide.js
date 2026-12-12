@@ -7,7 +7,7 @@ function guideLink(label, href, cls) {
   return link;
 }
 function guideDownload() {
-  const link = guideLink('تنزيل دليل الإجابات (PDF)', './midad-answers.pdf', 'mg-action mg-download');
+  const link = guideLink('تنزيل دليل الإجابات (PDF)', './midad-answers.pdf?v=4', 'mg-action mg-download');
   link.download = 'midad-answers.pdf';
   return link;
 }
@@ -77,7 +77,7 @@ function showMidadGuide() {
       const value = q.o ? (q.accepted || [q.a]).map(j => q.o[j]).join(' أو ') : q.a;
       const block = el('div', 'mg-key');
       block.append(el('strong', '', 'الإجابة النموذجية'),
-        el('div', 'mg-text', value.replace(/فاساقط نخلةً/g, 'فأساقط نخلةً')));
+        el('div', 'mg-text', value));
       if (q.source && q.source.startsWith('https://home.moe.gov.om/')) {
         block.append(guideLink('راجع النص في الكتاب المدرسي', q.source, 'mg-source'));
       }
