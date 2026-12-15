@@ -123,6 +123,13 @@ body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;backgroun
 .midad-video-teaser h2{margin:0 0 .25rem;font-size:clamp(1.1rem,2.5vw,1.45rem);line-height:1.5}
 .midad-video-teaser p{margin:0;color:#5d4265;font-size:.95rem;line-height:1.8}
 @media(max-width:640px){.midad-video-teaser{grid-template-columns:minmax(0,1fr)}}
+/* Announcement inside the homepage header only. */
+.home-hero .midad-expansion{grid-column:1/-1;min-width:0;text-align:start;padding:11px 14px;border:1px solid #ffffff38;border-inline-start:3px solid #66d9cd;border-radius:14px;background:#ffffff13;color:#fff}
+.home-hero .midad-expansion-tag{display:inline-block;padding:1px 8px;border-radius:999px;background:#f9dc9b;color:#43224d;font-size:.75rem;font-weight:bold}
+.home-hero .midad-expansion h2{margin:.35rem 0 .18rem;font-size:1rem;line-height:1.5;color:inherit}
+.home-hero .midad-expansion p{margin:0;font-size:.83rem;line-height:1.55;color:inherit}
+@media(min-width:1050px){.home-hero:has(.midad-expansion){padding-bottom:66px}.home-hero .midad-expansion{position:absolute;inset-inline-end:clamp(22px,4vw,42px);bottom:20px;width:clamp(220px,23vw,286px)}}
+@media print{.home-hero .midad-expansion{position:static;width:auto;color:#292240;border-color:#ccc}}
 </style><link rel="stylesheet" href="midad-answer-guide.css?v=3"></head><body><main class="wrap" id="app"></main><script src="midad-lesson-images.js"></script><script src="midad-section-images.js"></script><script src="midad-answer-guide.js?v=4"></script><script>
 'use strict';
 const mc=(q,o,a)=>({q,o,a}), open=(q,a)=>({q,a});
@@ -248,7 +255,10 @@ function home(){current=null;clear();
  intro.append(el('div','home-kicker','مِداد | لغتي الجميلة'),el('h1','hero-title','منصة المراجعات الاختبارية'),el('p','home-subtitle','اللغة العربية • الصف السابع • الفصل الدراسي الأول'));
  const credit=el('div','author-credit');credit.append(el('span','author-label','إعداد المنصة'),el('strong','author-name','أ. خليل بن حميد بن سعيد الكلباني'));intro.append(credit);
  const stats=el('div','hero-stats');stats.append(el('span','hero-stat',ar(sections.reduce((n,s)=>n+s.models.length,0))+' نموذجًا اختباريًّا'),el('span','hero-stat','٤ فروع تعليمية'));intro.append(stats);
- brand.append(logoFrame,intro);app.append(brand);
+ const expansion=el('section','midad-expansion');expansion.setAttribute('aria-labelledby','midad-expansion-title');
+ const expansionTitle=el('h2','','من الصف الخامس إلى العاشر… منصة مِداد للأفضل');expansionTitle.id='midad-expansion-title';
+ expansion.append(el('span','midad-expansion-tag','قريبًا في مِداد'),expansionTitle,el('p','','شروح وتدريبات وتحديات في اللغة العربية، في منصة واحدة.'));
+ brand.append(logoFrame,intro,expansion);app.append(brand);
  const heading=el('div','home-section-heading');heading.append(el('h2','','اختر فرعًا وابدأ المراجعة'),el('span','','تدريبات ذاتية دون تسجيل الدخول'));app.append(heading);
  const grid=el('div','grid home-grid');
  sections.forEach(s=>{
