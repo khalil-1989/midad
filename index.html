@@ -130,6 +130,11 @@ body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;backgroun
 .home-hero .midad-expansion p{margin:0;font-size:.83rem;line-height:1.55;color:inherit}
 @media(min-width:1050px){.home-hero:has(.midad-expansion){padding-bottom:66px}.home-hero .midad-expansion{position:absolute;inset-inline-end:clamp(22px,4vw,42px);bottom:20px;width:clamp(220px,23vw,286px)}}
 @media print{.home-hero .midad-expansion{position:static;width:auto;color:#292240;border-color:#ccc}}
+/* Video link for the reading branch only. */
+.study-reading-video{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;margin:0 0 20px;padding:14px 18px;border:1px solid #d7e4ee;border-inline-start:4px solid #168c8a;border-radius:16px;background:#fff}
+.study-reading-video h2{margin:0;color:#245a91;font-size:clamp(1rem,2.4vw,1.2rem);line-height:1.5}
+.study-reading-video a{display:inline-block;padding:7px 14px;border-radius:10px;background:#245a91;color:#fff;font-size:.875rem;font-weight:bold;text-decoration:none}
+.study-reading-video a:hover{background:#194873}.study-reading-video a:focus-visible{outline:3px solid #d5a33f;outline-offset:3px}
 </style><link rel="stylesheet" href="midad-answer-guide.css?v=3"></head><body><main class="wrap" id="app"></main><script src="midad-lesson-images.js"></script><script src="midad-section-images.js"></script><script src="midad-answer-guide.js?v=4"></script><script>
 'use strict';
 const mc=(q,o,a)=>({q,o,a}), open=(q,a)=>({q,a});
@@ -336,6 +341,12 @@ function studyDashboard(s){
  const stats=el('div','study-stats');
  const stat=(value,label)=>{const box=el('div','study-stat');box.append(el('strong','',ar(value)),el('span','',label));return box};
  stats.append(stat(reading?s.models.length:3,'الدروس'),stat(s.models.length,'النماذج الاختبارية'),stat(totalFor(s),'درجة لكل نموذج'));page.append(stats);
+ if(reading){
+   const video=el('section','study-reading-video');video.setAttribute('aria-labelledby','reading-video-title');
+   const heading=el('h2','','شرح طريقة حل الاختبار النهائي');heading.id='reading-video-title';
+   const link=el('a','','شاهد الشرح على يوتيوب');link.href='https://www.youtube.com/watch?v=A4VDzzYF-ok';link.target='_blank';link.rel='noopener noreferrer';
+   video.append(heading,link);page.append(video);
+ }
  const title=el('div','study-heading');title.append(el('h2','',reading?'دروس القراءة والاختبارات':'دروس النصوص الأدبية'),el('span','','اختر النموذج وابدأ المراجعة'));page.append(title);
  const grid=el('div',reading?'study-reading-grid':'study-literature-grid');
  if(reading){s.models.forEach((m,i)=>{
