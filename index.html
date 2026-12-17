@@ -256,7 +256,7 @@ function homeVideoTeaser(){
  const cover=el('img');cover.src='midad-video-cover.webp';cover.alt='';cover.width=1672;cover.height=941;cover.loading='lazy';cover.decoding='async';
  art.append(cover,el('span','midad-video-release','صدر حديثًا'));
  const branches=el('ul','midad-video-branches');branches.setAttribute('aria-label','فروع شروحات الاختبار النهائي');
- for(const [name,url] of [['القراءة','https://www.youtube.com/watch?v=A4VDzzYF-ok'],['النصوص الأدبية'],['النحو والصرف'],['الإملاء والترقيم']]){
+ for(const [name,url] of [['القراءة','https://www.youtube.com/watch?v=A4VDzzYF-ok'],['النصوص الأدبية','https://www.youtube.com/watch?v=bGyOJ8rPa0w'],['النحو والصرف'],['الإملاء والترقيم']]){
    const item=el('li'),tile=el(url?'a':'div','midad-video-branch'+(url?' is-live':''));
    if(url){tile.href=url;tile.target='_blank';tile.rel='noopener noreferrer'}
    tile.append(el('strong','',name),el('small','',url?'شاهد الشرح على يوتيوب':'لم يُنشر الشرح بعد'));item.append(tile);branches.append(item);
