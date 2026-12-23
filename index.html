@@ -267,7 +267,7 @@ function homeVideoTeaser(){
  const instructions=el('p','midad-video-instruction','اضغط على فرع المادة لمشاهدة الشرح بالفيديو مباشرةً');
  const icons=['📖','📚','✒️','📝'];
  const branches=el('ul','midad-video-branches');branches.setAttribute('aria-label','فروع شروحات الاختبار النهائي');
- for(const [name,url] of [['القراءة','https://www.youtube.com/watch?v=A4VDzzYF-ok'],['النصوص الأدبية','https://www.youtube.com/watch?v=bGyOJ8rPa0w'],['النحو والصرف','https://www.youtube.com/watch?v=3BazuK7orL8'],['الإملاء والترقيم']]){
+ for(const [name,url] of [['القراءة','https://www.youtube.com/watch?v=A4VDzzYF-ok'],['النصوص الأدبية','https://www.youtube.com/watch?v=bGyOJ8rPa0w'],['النحو والصرف','https://www.youtube.com/watch?v=3BazuK7orL8'],['الإملاء والترقيم','https://www.youtube.com/watch?v=6WqG_9kVlt4']]){
    const item=el('li'),tile=el(url?'a':'div','midad-video-branch'+(url?' is-live':''));
    if(url){tile.href=url;tile.target='_blank';tile.rel='noopener noreferrer'}
    const label=el('strong');const icon=el('span','midad-video-icon',icons[branches.children.length]);icon.setAttribute('aria-hidden','true');label.append(icon,el('span','',name));
