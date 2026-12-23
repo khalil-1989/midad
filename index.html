@@ -118,20 +118,29 @@ body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;backgroun
 
 /* The four exam walkthroughs share a single homepage cover. */
 .midad-video-teaser{margin:16px 0;padding:clamp(.8rem,2.2vw,1.3rem);border:1px solid #e8d5eb;border-radius:22px;background:linear-gradient(135deg,#f9f1fb,#fffaf3);color:#43104c}
-.midad-video-visual{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;overflow:hidden;border-radius:14px;background:linear-gradient(145deg,#4c0858,#360941 62%,#291139);color:#fff}
-.midad-video-art{position:relative;min-width:0;container-type:inline-size}
+.midad-video-teaser h2{margin:0 0 .75rem;font-size:clamp(1.15rem,2.5vw,1.55rem);line-height:1.5;text-align:center}
+.midad-video-visual{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:center}
+.midad-video-art{position:relative;min-width:0;width:100%;max-width:600px;margin-inline:auto;overflow:hidden;border-radius:14px;background:#360941;container-type:inline-size}
 .midad-video-art img{display:block;width:100%;height:auto}
 .midad-video-release{position:absolute;top:10.55%;left:3.7%;width:22%;height:15.2%;display:grid;place-items:center;border-radius:999px;background:linear-gradient(125deg,#ffdf87,#e6a83b);color:#3b0a48;font-size:clamp(9px,3.1cqw,19px);font-weight:bold;line-height:1;white-space:nowrap}
-.midad-video-branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(7px,1.6vw,14px);padding:clamp(10px,2vw,20px);margin:0;list-style:none}
-.midad-video-branches li{display:flex;min-width:0}
-.midad-video-branch{display:flex;flex:1;flex-direction:column;justify-content:center;gap:3px;min-width:0;padding:clamp(8px,1.5vw,14px);border:1px solid #fff5;border-radius:11px;background:#ffffff17;color:#fff;text-decoration:none;text-align:start;line-height:1.5}
-.midad-video-branch strong{font-size:clamp(.83rem,2.05vw,1.04rem)}
-.midad-video-branch small{font-size:clamp(.70rem,1.6vw,.85rem);color:#f0e5f2}
-.midad-video-branch.is-live{background:#006968;border-color:#72d7cb}
-.midad-video-branch.is-live:hover{background:#005651}
-.midad-video-branch.is-live:focus-visible{outline:3px solid #ffdb7e;outline-offset:2px}
-.midad-video-teaser h2{margin:.8rem 0 0;font-size:clamp(1.1rem,2.5vw,1.45rem);line-height:1.5}
-@media(min-width:720px){.midad-video-visual{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.midad-video-instruction{margin:0;text-align:center;font-weight:bold;color:#552062;font-size:clamp(.95rem,2vw,1.12rem);line-height:1.7}
+.midad-video-branches{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0;padding:0;list-style:none}
+.midad-video-branches li{display:flex;min-width:0;--video-accent:#2b6ba3}
+.midad-video-branches li:nth-child(2){--video-accent:#94600e}
+.midad-video-branches li:nth-child(3){--video-accent:#286449}
+.midad-video-branches li:nth-child(4){--video-accent:#771b85}
+.midad-video-branch{display:flex;flex:1;flex-direction:column;justify-content:space-between;gap:10px;min-width:0;padding:14px;border:1px solid #eaddeb;border-block-start:4px solid var(--video-accent);border-radius:13px;background:#fff;color:#43104c;text-decoration:none;text-align:center;line-height:1.5}
+.midad-video-branch strong{display:flex;align-items:center;justify-content:center;gap:7px;font-size:1.05rem;color:var(--video-accent)}
+.midad-video-icon{font-size:1.15rem;line-height:1}
+.midad-video-watch,.midad-video-pending{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:9px 10px;border-radius:9px;font-size:.92rem;font-weight:bold;line-height:1.45}
+.midad-video-watch{background:#b91c27;color:#fff}
+.midad-video-play{font-size:1.08rem;flex:none}
+.midad-video-pending{background:#f2eaf5;color:#65446b}
+.midad-video-branch.is-live:hover{border-color:#c8a5cb;box-shadow:0 3px 12px #43104c12}
+.midad-video-branch.is-live:hover .midad-video-watch{background:#991722}
+.midad-video-branch.is-live:focus-visible{outline:3px solid #007a78;outline-offset:3px}
+@media(min-width:480px){.midad-video-branches{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:960px){.midad-video-branches{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* Announcement inside the homepage header only. */
 .home-hero .midad-expansion{grid-column:1/-1;min-width:0;text-align:start;padding:11px 14px;border:1px solid #ffffff38;border-inline-start:3px solid #66d9cd;border-radius:14px;background:#ffffff13;color:#fff}
 .home-hero .midad-expansion-tag{display:inline-block;padding:1px 8px;border-radius:999px;background:#f9dc9b;color:#43224d;font-size:.75rem;font-weight:bold}
@@ -255,15 +264,22 @@ function homeVideoTeaser(){
  const art=el('div','midad-video-art');
  const cover=el('img');cover.src='midad-video-cover.webp';cover.alt='';cover.width=1672;cover.height=941;cover.loading='lazy';cover.decoding='async';
  art.append(cover,el('span','midad-video-release','صدر حديثًا'));
+ const instructions=el('p','midad-video-instruction','اضغط على فرع المادة لمشاهدة الشرح بالفيديو مباشرةً');
+ const icons=['📖','📚','✒️','📝'];
  const branches=el('ul','midad-video-branches');branches.setAttribute('aria-label','فروع شروحات الاختبار النهائي');
  for(const [name,url] of [['القراءة','https://www.youtube.com/watch?v=A4VDzzYF-ok'],['النصوص الأدبية','https://www.youtube.com/watch?v=bGyOJ8rPa0w'],['النحو والصرف','https://www.youtube.com/watch?v=3BazuK7orL8'],['الإملاء والترقيم']]){
    const item=el('li'),tile=el(url?'a':'div','midad-video-branch'+(url?' is-live':''));
    if(url){tile.href=url;tile.target='_blank';tile.rel='noopener noreferrer'}
-   tile.append(el('strong','',name),el('small','',url?'شاهد الشرح على يوتيوب':'لم يُنشر الشرح بعد'));item.append(tile);branches.append(item);
+   const label=el('strong');const icon=el('span','midad-video-icon',icons[branches.children.length]);icon.setAttribute('aria-hidden','true');label.append(icon,el('span','',name));
+   const action=el('span',url?'midad-video-watch':'midad-video-pending');
+   const symbol=el('span','midad-video-play',url?'▶':'⏳');symbol.setAttribute('aria-hidden','true');
+   action.append(symbol,el('span','',url?'شاهد شرح حل الاختبار':'قريبًا'));
+   if(url){tile.setAttribute('aria-label','شاهد شرح حل الاختبار: '+name+' على يوتيوب')}else{action.setAttribute('title','لم يُنشر الشرح بعد')}
+   tile.append(label,action);item.append(tile);branches.append(item);
  }
- visual.append(art,branches);
+ visual.append(art,instructions,branches);
  const title=el('h2','','شرح طريقة حل الاختبار النهائي');title.id='midad-video-teaser-title';
- card.append(visual,title);app.append(card);
+ card.append(title,visual);app.append(card);
 }
 function home(){current=null;clear();
  const brand=el('header','brand home-hero');
