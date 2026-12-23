@@ -148,6 +148,17 @@ body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;backgroun
 .home-hero .midad-expansion p{margin:0;font-size:.83rem;line-height:1.55;color:inherit}
 @media(min-width:1050px){.home-hero:has(.midad-expansion){padding-bottom:66px}.home-hero .midad-expansion{position:absolute;inset-inline-end:clamp(22px,4vw,42px);bottom:20px;width:clamp(220px,23vw,286px)}}
 @media print{.home-hero .midad-expansion{position:static;width:auto;color:#292240;border-color:#ccc}}
+
+/* Home date & time strip */
+.home-hero .midad-datetime{grid-column:1/-1;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:9px 6px;margin-bottom:-8px;border:1px solid #e5b13d99;border-radius:16px;background:linear-gradient(110deg,#ffffff13,#ffffff08);box-shadow:inset 0 1px 0 #ffffff16;color:#fff;text-align:center}
+.midad-datetime .mdt-cell{min-width:0;padding:3px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.midad-datetime .mdt-cell+.mdt-cell{border-inline-start:1px solid #f9dc9b3d}
+.midad-datetime .mdt-label{display:flex;align-items:center;justify-content:center;gap:5px;color:#f9dc9b;font-size:12px;font-weight:bold;line-height:1.45}
+.midad-datetime .mdt-label svg{width:16px;height:16px;flex:none}
+.midad-datetime .mdt-value{display:block;color:#fff;font-size:clamp(13px,1.7vw,17px);font-weight:bold;line-height:1.5;overflow-wrap:anywhere}
+.midad-datetime .mdt-clock .mdt-value{color:#b3fff1;font-size:clamp(17px,2vw,21px);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:580px){.home-hero .midad-datetime{grid-template-columns:repeat(2,minmax(0,1fr));padding:6px 5px;margin-bottom:0;border-radius:12px}.midad-datetime .mdt-cell{padding:4px 3px}.midad-datetime .mdt-label{font-size:11px}.midad-datetime .mdt-value{font-size:13px}.midad-datetime .mdt-clock{grid-column:1/-1;flex-direction:row;gap:10px;border-inline-start:0!important;border-top:1px solid #f9dc9b3d;margin-top:4px;padding-top:6px}.midad-datetime .mdt-clock .mdt-value{font-size:17px}}
+@media print{.home-hero .midad-datetime{display:none}}
 </style><link rel="stylesheet" href="midad-answer-guide.css?v=3"></head><body><main class="wrap" id="app"></main><script src="midad-lesson-images.js"></script><script src="midad-section-images.js"></script><script src="midad-answer-guide.js?v=6"></script><script>
 'use strict';
 const mc=(q,o,a)=>({q,o,a}), open=(q,a)=>({q,a});
@@ -281,6 +292,39 @@ function homeVideoTeaser(){
  const title=el('h2','','شرح طريقة حل الاختبار النهائي');title.id='midad-video-teaser-title';
  card.append(title,visual);app.append(card);
 }
+
+function midadDateTime(){
+ const strip=el('section','midad-datetime');strip.setAttribute('aria-label','التاريخ والوقت بتوقيت سلطنة عُمان');
+ const calendarIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m5 5h2m4 0h2"/></svg>';
+ const clockIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+ const makeCell=(label,icon,kind)=>{
+   const cell=el('div','mdt-cell '+kind),heading=el('span','mdt-label'),value=el('time','mdt-value','…');
+   const art=el('span','');art.innerHTML=icon;art.style.display='inline-flex';heading.append(art,el('span','',label));
+   cell.append(heading,value);strip.append(cell);return value;
+ };
+ const hijri=makeCell('التاريخ الهجري (حسابي)',calendarIcon,'mdt-hijri');
+ hijri.title='تاريخ هجري محسوب، وقد يختلف عن الرؤية الرسمية للهلال في سلطنة عُمان';
+ const gregorian=makeCell('التاريخ الميلادي',calendarIcon,'mdt-gregorian');
+ const clock=makeCell('توقيت سلطنة عُمان',clockIcon,'mdt-clock');clock.dir='ltr';
+ const base={timeZone:'Asia/Muscat',numberingSystem:'arab'};
+ try{
+   const dateOptions={...base,day:'numeric',month:'long',year:'numeric'};
+   const gregFormat=new Intl.DateTimeFormat('ar-OM',{...dateOptions,calendar:'gregory'});
+   let hijriFormat=new Intl.DateTimeFormat('ar-OM',{...dateOptions,calendar:'islamic-umalqura'});
+   if(!hijriFormat.resolvedOptions().calendar.startsWith('islamic'))hijriFormat=new Intl.DateTimeFormat('ar-OM',{...dateOptions,calendar:'islamic-civil'});
+   const clockFormat=new Intl.DateTimeFormat('ar-OM',{...base,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});
+   const dateLabel=(formatter,date,suffix)=>{const parts=formatter.formatToParts(date);return ['day','month','year'].map(type=>parts.find(p=>p.type===type)?.value||'').join(' ')+' '+suffix};
+   const refresh=()=>{
+     const now=new Date();
+     gregorian.textContent=dateLabel(gregFormat,now,'م');
+     hijri.textContent=hijriFormat.resolvedOptions().calendar.startsWith('islamic')?dateLabel(hijriFormat,now,'هـ'):'غير متاح';
+     clock.textContent=clockFormat.format(now);
+   };
+   refresh();
+   const timer=setInterval(()=>{if(!strip.isConnected){clearInterval(timer);return}refresh()},1000);
+ }catch(error){hijri.textContent=gregorian.textContent=clock.textContent='غير متاح'}
+ return strip;
+}
 function home(){current=null;clear();
  const brand=el('header','brand home-hero');
  const logoFrame=el('div','home-logo-frame');logoFrame.append(logo('brand-logo'));
@@ -291,7 +335,7 @@ function home(){current=null;clear();
  const expansion=el('section','midad-expansion');expansion.setAttribute('aria-labelledby','midad-expansion-title');
  const expansionTitle=el('h2','','من الصف الخامس إلى العاشر… منصة مِداد للأفضل');expansionTitle.id='midad-expansion-title';
  expansion.append(el('span','midad-expansion-tag','قريبًا في مِداد'),expansionTitle,el('p','','شروح وتدريبات وتحديات في اللغة العربية، في منصة واحدة.'));
- brand.append(logoFrame,intro,expansion);app.append(brand);
+ brand.append(midadDateTime(),logoFrame,intro,expansion);app.append(brand);
  const heading=el('div','home-section-heading');heading.append(el('h2','','اختر فرعًا وابدأ المراجعة'),el('span','','تدريبات ذاتية دون تسجيل الدخول'));app.append(heading);
  const grid=el('div','grid home-grid');
  sections.forEach(s=>{
