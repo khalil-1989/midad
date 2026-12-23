@@ -7,7 +7,7 @@ function guideLink(label, href, cls) {
   return link;
 }
 function guideDownload() {
-  const link = guideLink('تنزيل دليل الإجابات (PDF)', './midad-answers.pdf?v=5', 'mg-action mg-download');
+  const link = guideLink('تنزيل دليل الإجابات (PDF)', './midad-answers.pdf?v=6', 'mg-action mg-download');
   link.download = 'midad-answers.pdf';
   return link;
 }
@@ -31,8 +31,8 @@ function guideChoice(s, label, detail, href, modelIndex = null) {
 }
 function guideBookNote(s, i) {
   if (s.id !== 'spelling') return '';
-  if (i === 2) return 'فقرة القراءة • النموذج الخامس في كتاب مِداد (ص ٤٩)';
-  if (i === 4) return 'معرض الابتكارات • النموذج الثالث في كتاب مِداد (ص ٤٧)';
+  if (i === 2) return 'معرض الابتكارات • ص ٤٧ في كتاب مِداد';
+  if (i === 4) return 'فقرة القراءة • ص ٤٩ في كتاب مِداد';
   return '';
 }
 function showMidadGuide() {
