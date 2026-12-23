@@ -159,6 +159,24 @@ body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;backgroun
 .midad-datetime .mdt-clock .mdt-value{color:#b3fff1;font-size:clamp(17px,2vw,21px);font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:580px){.home-hero .midad-datetime{grid-template-columns:repeat(2,minmax(0,1fr));padding:6px 5px;margin-bottom:0;border-radius:12px}.midad-datetime .mdt-cell{padding:4px 3px}.midad-datetime .mdt-label{font-size:11px}.midad-datetime .mdt-value{font-size:13px}.midad-datetime .mdt-clock{grid-column:1/-1;flex-direction:row;gap:10px;border-inline-start:0!important;border-top:1px solid #f9dc9b3d;margin-top:4px;padding-top:6px}.midad-datetime .mdt-clock .mdt-value{font-size:17px}}
 @media print{.home-hero .midad-datetime{display:none}}
+
+/* Homepage news ticker */
+.midad-news{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;margin:-10px 0 26px;padding:8px 12px;border:1px solid #d2a74e;border-radius:18px;background:linear-gradient(110deg,#382149 0%,#621f72 65%,#472054 100%);box-shadow:0 8px 20px #47205418;color:#ffe39a;isolation:isolate}
+.midad-news .mn-title{display:flex;align-items:center;gap:7px;padding:6px 11px;border-radius:12px;background:#f9dc9b;color:#48234f;font-size:14px;font-weight:bold;white-space:nowrap;line-height:1.5}
+.midad-news .mn-title svg,.midad-news .mn-toggle svg{width:18px;height:18px;flex:none}
+.midad-news .mn-viewport{container-type:inline-size;min-width:0;overflow:hidden;direction:ltr;border-inline:1px solid #f9dc9b40}
+.midad-news .mn-track{display:flex;direction:ltr;width:max-content;animation:midad-news-scroll 30s linear infinite;will-change:transform}
+.midad-news .mn-group{flex:none;display:flex;direction:rtl;align-items:center;justify-content:space-around;gap:18px;padding:4px 18px;min-width:100cqw;color:#ffe39a;font-size:clamp(15px,2vw,17px);font-weight:700;line-height:1.85;white-space:nowrap}
+.midad-news .mn-star{color:#88e9db;flex:none;font-size:14px}
+@keyframes midad-news-scroll{from{transform:translateX(calc(-100% + 100cqw))}to{transform:translateX(calc(-50% + 100cqw))}}
+.midad-news .mn-viewport:hover .mn-track{animation-play-state:paused}
+.midad-news .mn-toggle{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:4px 9px;border:1px solid #f9dc9b80;border-radius:10px;background:#ffffff12;color:#ffe39a;font-size:12px;font-weight:bold;white-space:nowrap}
+.midad-news .mn-toggle:hover{background:#ffffff26}.midad-news .mn-toggle:focus-visible{outline:3px solid #88e9db;outline-offset:2px}
+.midad-news.mn-static .mn-track{animation:none;will-change:auto;width:100%;transform:none}
+.midad-news.mn-static .mn-group{min-width:0;width:100%;flex-wrap:wrap;white-space:normal;justify-content:center;gap:4px 10px;text-align:center;overflow-wrap:anywhere}
+.midad-news.mn-static .mn-group[aria-hidden="true"],.midad-news.mn-static .mn-group .mn-star:last-child{display:none}
+@media(max-width:580px){.midad-news{grid-template-columns:minmax(0,1fr) auto;gap:7px;margin:-6px 0 18px;padding:7px 9px;border-radius:15px}.midad-news .mn-title{width:max-content;padding:5px 9px}.midad-news .mn-toggle{grid-column:2;grid-row:1;min-height:36px}.midad-news .mn-viewport{grid-column:1/-1;grid-row:2;border-inline:0;border-top:1px solid #f9dc9b40;padding-top:4px}.midad-news .mn-group{font-size:15px;padding:4px 12px}}
+@media print{.midad-news{display:none}}
 </style><link rel="stylesheet" href="midad-answer-guide.css?v=3"></head><body><main class="wrap" id="app"></main><script src="midad-lesson-images.js"></script><script src="midad-section-images.js"></script><script src="midad-answer-guide.js?v=6"></script><script>
 'use strict';
 const mc=(q,o,a)=>({q,o,a}), open=(q,a)=>({q,a});
@@ -325,6 +343,32 @@ function midadDateTime(){
  }catch(error){hijri.textContent=gregorian.textContent=clock.textContent='غير متاح'}
  return strip;
 }
+
+/* Edit these messages to update the public announcements. */
+const midadNewsMessages=[
+ 'شاهد شروحات الاختبار النهائي للفروع الأربعة',
+ 'راجع إجاباتك مع مِداد',
+ 'ترقّبوا تحديثاتنا القادمة'
+];
+function midadNewsTicker(){
+ const news=el('section','midad-news');news.setAttribute('aria-label','جديد مِداد');
+ const title=el('strong','mn-title');
+ title.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 15-5v14L3 14zM3 10v4h3l2 6h3l-2-6m13-4v4"/></svg>';
+ title.append(el('span','','جديد مِداد'));
+ const viewport=el('div','mn-viewport'),track=el('div','mn-track'),group=el('div','mn-group');
+ midadNewsMessages.forEach(message=>{const star=el('span','mn-star','✦');star.setAttribute('aria-hidden','true');group.append(el('span','mn-message',message),star)});
+ const clone=group.cloneNode(true);clone.setAttribute('aria-hidden','true');track.append(group,clone);viewport.append(track);
+ const toggle=el('button','mn-toggle');toggle.type='button';
+ let paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const renderState=()=>{
+   news.classList.toggle('mn-static',paused);
+   toggle.innerHTML=paused?'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+   toggle.append(el('span','',paused?'تشغيل':'إيقاف'));
+   toggle.setAttribute('aria-label',paused?'تشغيل حركة الشريط الإخباري':'إيقاف حركة الشريط الإخباري للقراءة');
+ };
+ toggle.addEventListener('click',()=>{paused=!paused;renderState()});renderState();
+ news.append(title,viewport,toggle);return news;
+}
 function home(){current=null;clear();
  const brand=el('header','brand home-hero');
  const logoFrame=el('div','home-logo-frame');logoFrame.append(logo('brand-logo'));
@@ -335,7 +379,7 @@ function home(){current=null;clear();
  const expansion=el('section','midad-expansion');expansion.setAttribute('aria-labelledby','midad-expansion-title');
  const expansionTitle=el('h2','','من الصف الخامس إلى العاشر… منصة مِداد للأفضل');expansionTitle.id='midad-expansion-title';
  expansion.append(el('span','midad-expansion-tag','قريبًا في مِداد'),expansionTitle,el('p','','شروح وتدريبات وتحديات في اللغة العربية، في منصة واحدة.'));
- brand.append(midadDateTime(),logoFrame,intro,expansion);app.append(brand);
+ brand.append(midadDateTime(),logoFrame,intro,expansion);app.append(brand,midadNewsTicker());
  const heading=el('div','home-section-heading');heading.append(el('h2','','اختر فرعًا وابدأ المراجعة'),el('span','','تدريبات ذاتية دون تسجيل الدخول'));app.append(heading);
  const grid=el('div','grid home-grid');
  sections.forEach(s=>{
