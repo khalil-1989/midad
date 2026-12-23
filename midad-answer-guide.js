@@ -7,7 +7,7 @@ function guideLink(label, href, cls) {
   return link;
 }
 function guideDownload() {
-  const link = guideLink('تنزيل دليل الإجابات (PDF)', './midad-answers.pdf?v=4', 'mg-action mg-download');
+  const link = guideLink('تنزيل دليل الإجابات (PDF)', './midad-answers.pdf?v=5', 'mg-action mg-download');
   link.download = 'midad-answers.pdf';
   return link;
 }
@@ -29,6 +29,12 @@ function guideChoice(s, label, detail, href, modelIndex = null) {
   link.append(art, copy);
   return link;
 }
+function guideBookNote(s, i) {
+  if (s.id !== 'spelling') return '';
+  if (i === 2) return 'فقرة القراءة • النموذج الخامس في كتاب مِداد (ص ٤٩)';
+  if (i === 4) return 'معرض الابتكارات • النموذج الثالث في كتاب مِداد (ص ٤٧)';
+  return '';
+}
 function showMidadGuide() {
   const params = new URLSearchParams(location.search);
   if (!params.has('guide')) return false;
@@ -48,6 +54,8 @@ function showMidadGuide() {
     el('h1', '', m ? m.title : s ? s.name : 'دليل إجابات مِداد'));
   if (m) {
     heroCopy.append(el('p', '', s.name + ' • ' + scoreLabel(totalFor(s, m))));
+    const bookNote = guideBookNote(s, Number(raw) - 1);
+    if (bookNote) heroCopy.append(el('p', '', bookNote));
   } else if (s) {
     heroCopy.append(el('p', '', 'اختر النموذج الذي حللته للاطّلاع على إجاباته.'));
   } else {
@@ -87,7 +95,7 @@ function showMidadGuide() {
   } else {
     const list = el('div', s ? 'mg-grid' : 'mg-grid mg-branch-grid');
     if (s) s.models.forEach((model, i) => {
-      list.append(guideChoice(s, model.title, scoreLabel(totalFor(s, model)) + ' • عرض الإجابات ←',
+      list.append(guideChoice(s, model.title, (guideBookNote(s, i) ? guideBookNote(s, i) + ' • ' : '') + scoreLabel(totalFor(s, model)) + ' • عرض الإجابات ←',
         '?guide=' + s.id + '&model=' + (i + 1), i));
     });
     else sections.forEach(entry => {
